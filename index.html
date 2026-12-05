@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vareio Quest — Sua vida vira uma quest</title>
+<meta property="og:image" content="https://vareioapp.github.io/vareio-quest-site/assets/img/og.png">
+<meta name="description" content="Sele contratos com você mesmo, cumpra as tarefas do dia e veja cada conquista virar um objeto numa sala 3D. Offline, sem conta.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="assets/img/icone.png">
+<meta name="theme-color" content="#170D08">
+<style>
+  :root{
+    --bg:#170D08; --ink:#F3E9CC; --muted:#C2B38E;
+    --accent:#DAAA3C; --accent-dim:#8B651D;
+    --card:#2A1810; --line:#4A2D1C; --radius-phone:42px;
+    --paper:#E0D3B1; --ink-p:#2E2116; --ink-p-dim:#5C4A38; --gold-p:#7A5716;
+    --serif:"New York",ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg) linear-gradient(180deg,#3A2414 0,#170D08 760px) no-repeat;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--accent);text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(23,13,8,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(218,170,60,.16)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;font-size:18px;letter-spacing:.2px}
+  .brand .mark{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(218,170,60,.35)}
+  .brand b{font-weight:inherit}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;align-items:center;gap:22px;font-size:14px}
+  .nav-links a.plain{color:var(--muted);font-weight:600}
+  .nav-links a.plain:hover{color:var(--ink)}
+  .lang-sw{display:flex;gap:4px;margin-right:4px}
+  .lang-sw a{color:var(--muted);font-weight:800;font-size:12.5px;padding:5px 9px;border-radius:8px;border:1px solid transparent}
+  .lang-sw a.on{color:var(--ink);border-color:var(--line);background:var(--card)}
+  .btn-pill{background:var(--accent);color:#25130C;font-weight:800;padding:9px 18px;border-radius:999px;font-size:14px;transition:transform .15s ease, box-shadow .15s ease}
+  .btn-pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(218,170,60,.35)}
+  .hero{position:relative;padding:84px 0 40px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+  h1{font-family:var(--serif);font-size:clamp(50px,8.4vw,100px);line-height:.98;font-weight:700;letter-spacing:-.02em}
+  h1 .alt{color:var(--accent)}
+  .hero-sub{margin-top:26px;max-width:440px;color:var(--muted);font-size:17px;line-height:1.6;font-weight:500}
+  .hero-sub b{color:var(--ink)}
+  .hero-cta{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .hero-note{color:var(--muted);font-size:13px;font-weight:600}
+  .phone{border-radius:var(--radius-phone);border:9px solid #120A06;outline:1.5px solid var(--accent-dim);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.75),0 12px 30px rgba(0,0,0,.5);background:#000;width:min(310px,78vw)}
+  .hero .phone{transform:rotate(7deg) translateY(6px);margin-left:auto}
+  .glow{position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(140px);opacity:.16;background:var(--accent);right:-140px;top:-120px;pointer-events:none}
+  .chips{display:flex;flex-wrap:wrap;gap:14px 12px;justify-content:center;align-items:center;padding:54px 24px 8px;max-width:680px;margin:0 auto}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:700;border-radius:999px;white-space:nowrap;transition:transform .2s ease,border-color .2s ease,color .2s ease}
+  .chip.s{font-size:12.5px;padding:7px 14px;color:#a3936f}
+  .chip.m{font-size:14.5px;padding:9px 18px}
+  .chip.l{font-size:17px;padding:12px 22px;color:var(--ink)}
+  .chip.hi{background:var(--paper);color:var(--ink-p);border-color:var(--accent-dim)}
+  .chips .chip:nth-child(odd){transform:rotate(-1.6deg) translateY(2px)}
+  .chips .chip:nth-child(even){transform:rotate(1.3deg) translateY(-3px)}
+  .chips .chip:hover{transform:none;border-color:var(--accent);color:var(--ink)}
+  .chips .chip.hi:hover{color:var(--ink-p)}
+  section.feature{padding:96px 0}
+  .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .feat-grid.flip .media{order:2}
+  .feat-grid.flip .copy{order:1}
+  h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,50px);font-weight:700;letter-spacing:-.015em;line-height:1.06}
+  .copy p{margin-top:18px;color:var(--muted);font-size:16.5px;line-height:1.65;max-width:440px}
+  .copy p b{color:var(--ink)}
+  .copy .tag{display:inline-block;color:var(--accent);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:14px}
+  .media{display:flex;justify-content:center}
+  .media .phone{transform:rotate(-5deg)}
+  .feat-grid.flip .media .phone{transform:rotate(5deg)}
+  .price{padding:80px 0 100px;text-align:center}
+  .price .box{border:1px solid var(--accent-dim);background:var(--paper);color:var(--ink-p);border-radius:22px;max-width:540px;margin:0 auto;padding:40px 30px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .price h2{margin-bottom:8px}
+  .price .big{color:var(--gold-p);font-size:19px;font-weight:800;margin-top:12px}
+  .price p{color:var(--ink-p-dim);font-size:15px;line-height:1.6;margin-top:12px}
+  .btn-store{display:inline-block;margin-top:24px;background:var(--gold-p);color:#F3E9CC;font-weight:800;font-size:16px;padding:13px 26px;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn-store:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(122,87,22,.4)}
+  footer{border-top:1px solid var(--line);padding:30px 0;background:#100905}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px}
+  .foot a{color:#C2B38E;text-decoration:none;font-weight:600;margin-right:18px}
+  .foot a:hover{color:var(--ink)}
+  .foot small{color:#8a7a5c;font-size:12px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(max-width:820px){
+    .nav-links a.plain{display:none}
+    .hero-grid,.feat-grid{grid-template-columns:1fr}
+    .hero .phone,.media .phone{margin:34px auto 0;transform:rotate(0)}
+    .feat-grid.flip .media{order:0}
+  }
+  @media(max-width:480px){
+    .brand{font-size:15px}
+    .brand b{display:none}
+    .brand .mark{width:28px;height:28px}
+    .nav-links{gap:10px}
+    .lang-sw{margin-right:0}
+    .lang-sw a{padding:4px 6px}
+    .btn-pill{padding:8px 13px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a class="brand" href="index.html"><img class="mark" src="assets/img/icone.png" alt="" width="32" height="32"> <b>Vareio&nbsp;<span>Quest</span></b></a>
+  <div class="nav-links">
+    <div class="lang-sw"><a href="index.html" class="on">PT</a><a href="en.html" class="">EN</a><a href="es.html" class="">ES</a></div>
+    <a class="plain" href="mailto:vareioapp@gmail.com">Suporte</a>
+    <a class="plain" href="privacy.html">Privacidade</a>
+    <a class="btn-pill" href="https://apps.apple.com/app/id6814985636">Baixar</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="glow"></div><div class="wrap hero-grid">
+  <div>
+    <h1>Sua vida<br>vira uma<br><span class="alt">Quest</span></h1>
+    <p class="hero-sub">Sele <b>contratos</b> com você mesmo: um objetivo, as tarefas da semana e o <b>prêmio</b> que você se paga. Cada conquista vira um objeto de verdade numa <b>sala 3D</b> que cresce com você.</p>
+    <div class="hero-cta">
+      <a class="btn-pill" href="https://apps.apple.com/app/id6814985636">Baixar</a>
+      <span class="hero-note">2 contratos grátis · assinatura anual para ilimitados · sem conta, sem anúncios</span>
+    </div>
+  </div>
+  <div class="phone reveal in"><img src="assets/img/pt/sala.jpg" alt="Vareio Quest"></div>
+</div></header>
+
+<div class="chips"><span class="chip l hi">Contratos</span><span class="chip l">Sala 3D</span><span class="chip m">Relatórios</span><span class="chip m">Tarefas do dia</span><span class="chip m">Cronômetro</span><span class="chip s">Live Activity</span><span class="chip m hi">Prêmios diários</span><span class="chip s">Adiar tarefa</span><span class="chip m">Tour com gravação</span><span class="chip s">Virada do dia</span><span class="chip m">Backup local</span><span class="chip s">Pomodoro</span><span class="chip s">PT · EN · ES</span><span class="chip m hi">Sem conta</span></div>
+
+<section class="feature"><div class="wrap"><div class="feat-grid">
+  <div class="copy reveal"><span class="tag">O ritual</span><h2>O Livro dos Contratos</h2><p>Todo objetivo começa com um <b>contrato selado</b>: a conquista, as tarefas que ela cobra na semana e o prêmio que você se paga quando cumpre o dia. <b>Sem prazo ou com prazo</b>, do seu jeito.</p></div>
+  <div class="media reveal"><div class="phone"><img src="assets/img/pt/livro.jpg" alt="O Livro dos Contratos"></div></div>
+</div></div></section>
+<section class="feature"><div class="wrap"><div class="feat-grid flip">
+  <div class="copy reveal"><span class="tag">A recompensa</span><h2>Uma sala que conta a sua história</h2><p>Violino, kimono, diploma, troféus, o corpo em forma — <b>cada conquista vira um objeto 3D</b> pendurado na parede ou exposto no chão da sua sala. Faça o tour com a luneta e <b>grave um vídeo</b> para compartilhar.</p></div>
+  <div class="media reveal"><div class="phone"><img src="assets/img/pt/sala.jpg" alt="Uma sala que conta a sua história"></div></div>
+</div></div></section>
+<section class="feature"><div class="wrap"><div class="feat-grid">
+  <div class="copy reveal"><span class="tag">O dia a dia</span><h2>Hoje, num toque</h2><p>A tela <b>Hoje</b> reúne as tarefas do dia por contrato, cada um com o seu anel de progresso. Segure para marcar, conte, rode o <b>cronômetro</b> ou o <b>Pomodoro</b> — com o banner na tela bloqueada. Imprevistos? <b>Adie só a ocorrência de hoje</b> sem quebrar a semana. E o dia vira no <b>seu</b> horário, não à meia-noite.</p></div>
+  <div class="media reveal"><div class="phone"><img src="assets/img/pt/hoje.jpg" alt="Hoje, num toque"></div></div>
+</div></div></section>
+<section class="feature"><div class="wrap"><div class="feat-grid flip">
+  <div class="copy reveal"><span class="tag">A constância</span><h2>Relatórios que mostram o caminho</h2><p>Semana, mês ou ano: <b>quanto você cumpriu</b>, o <b>tempo dedicado</b> a cada contrato, o mapa de consistência das últimas semanas e o histórico de cada tarefa.</p></div>
+  <div class="media reveal"><div class="phone"><img src="assets/img/pt/relatorios.jpg" alt="Relatórios que mostram o caminho"></div></div>
+</div></div></section>
+
+<section class="price" id="preco"><div class="wrap"><div class="box reveal">
+  <h2>Simples e honesto</h2>
+  <p class="big">2 contratos grátis · Premium anual para ilimitados</p>
+  <p>Sem conta, sem anúncios, sem rastreamento. Seus dados ficam no seu iPhone, com backup diário automático e, se quiser, uma cópia no seu iCloud Drive e dentro do backup do iPhone. Assinatura renovada automaticamente — cancele quando quiser na App Store.</p>
+  <a class="btn-store" href="https://apps.apple.com/app/id6814985636">Baixar na App Store</a>
+</div></div></section>
+
+<footer><div class="wrap foot">
+  <div><a href="terms.html">Termos de Uso</a><a href="privacy.html">Privacidade</a><a href="mailto:vareioapp@gmail.com">Contato</a></div>
+  <small>© 2026 Ismael DF · Vareio Quest</small>
+</div></footer>
+
+<script>
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+els.forEach(e=>io.observe(e));
+</script>
+
+</body></html>
